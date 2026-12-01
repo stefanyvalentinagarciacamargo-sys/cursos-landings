@@ -56,6 +56,8 @@ details{background:#0f141b;border:1px solid #222b37;border-radius:14px;padding:1
 summary{font-weight:800;cursor:pointer}
 details p{color:#b9c4d2;font-size:14.5px;margin-top:10px}
 footer{padding:30px 0 90px;color:#8494a7;font-size:13px;text-align:center}
+.pol{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px}.pol a{color:#9fb0c3;text-decoration:none;font-weight:600}.pol a:hover{color:#fff;text-decoration:underline}
+.volver{justify-self:start;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#fff;font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}.volver[hidden]{display:none}.volver:hover{background:rgba(255,255,255,.16)}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px;background:rgba(7,9,12,.92);backdrop-filter:blur(8px);border-top:1px solid #222a35;display:flex;justify-content:center}
 .sticky .btn{font-size:16px;padding:14px 18px}
 .strike{text-decoration:line-through;color:#8a97a8;font-weight:700}
@@ -63,6 +65,7 @@ footer{padding:30px 0 90px;color:#8494a7;font-size:13px;text-align:center}
 .scene img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 </style><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1989728741825905');fbq('track','PageView');fbq('track','ViewContent',{value:11.99,currency:'USD',content_name:"Curso de Reparaci\u00f3n de Equipos de Sonido"});</script></head><body>
 <header class="hero"><div class="bar"></div><div class="wrap">
+<a class="volver" id="volver" href="../" hidden>← Volver a la tienda</a>
 <div class="chips"><span class="chip g">🛡️ GARANTÍA DE 7 DÍAS</span><span class="chip">👥 +680 ALUMNOS YA TIENEN ACCESO</span><span class="chip">💳 PAGO ÚNICO · ACCESO DE POR VIDA</span></div>
 <p class="hook">¿Tu equipo de sonido no da audio, distorsiona o se apaga solo?</p>
 <h1>CURSO DE REPARACIÓN DE<span class="c">EQUIPOS DE SONIDO</span></h1>
@@ -91,13 +94,11 @@ footer{padding:30px 0 90px;color:#8494a7;font-size:13px;text-align:center}
 <details><summary>¿Necesito experiencia?</summary><p>No. El nivel Principiante empieza desde cero y cada nivel te lleva al siguiente.</p></details>
 <details><summary>¿Es un pago mensual?</summary><p>No. Es un pago único y el acceso es de por vida.</p></details>
 <details><summary>¿Puedo pagar desde mi país?</summary><p>Sí. El precio está en dólares y se cobra en tu moneda local con los métodos de pago de tu país.</p></details>
-<details><summary>Política de reembolso</summary><p>Tienes 7 días desde tu compra para pedir el reembolso del 100% de tu dinero, sin preguntas. Escríbenos desde el soporte de Whop o respondiendo el correo de tu compra y lo procesamos desde Whop.</p></details>
-<details><summary>Términos y condiciones</summary><p>Al comprar recibes acceso personal y de por vida al curso y a los complementos que elegiste. El contenido es para uso personal y no puede revenderse ni compartirse públicamente. El pago es único: no hay cobros recurrentes. Ebooks Premium es responsable del contenido y Whop procesa el pago.</p></details>
-<details><summary>Política de privacidad</summary><p>Solo usamos tus datos (nombre y correo) para entregarte el acceso, enviarte información de tu compra y darte soporte. Los pagos se procesan de forma segura en Whop; nosotros no vemos ni guardamos los datos de tu tarjeta. Usamos el píxel de Meta para medir el rendimiento de nuestros anuncios.</p></details>
 </div></section>
-<footer><div class="wrap">© Ebooks Premium · Todos los derechos reservados</div></footer>
+<footer><div class="wrap"><nav class="pol"><a href="../politicas/privacidad.html">Política de privacidad</a><a href="../politicas/terminos.html">Términos y condiciones</a><a href="../politicas/reembolsos.html">Política de reembolsos</a><a href="../politicas/contacto.html">Contacto</a></nav></div></footer>
 <div class="sticky"><a class="btn" href="#pedido">Quiero el curso · 11,99 USD</a></div>
 <script>
+(function(){try{if(new URLSearchParams(location.search).get('origen')==='tienda'){document.getElementById('volver').hidden=false}}catch(e){}})();
 var L={"123": "https://whop.com/checkout/plan_4mr4oETV1KXVZ/", "23": "https://whop.com/checkout/plan_z4lOzSz8piFBN/", "13": "https://whop.com/checkout/plan_jLTcbIfEdETMT/", "12": "https://whop.com/checkout/plan_1Ut1Eb22IiyvY/", "3": "https://whop.com/checkout/plan_V4Pm5KdU0MTqW/", "2": "https://whop.com/checkout/plan_yWrDnq1UM6RQI/", "1": "https://whop.com/checkout/plan_wcGJUPB7ubdGu/", "0": "https://whop.com/checkout/plan_NMGOIf9qI73sX/"},PR={"123": 26.96, "23": 21.97, "13": 21.97, "12": 21.97, "3": 16.98, "2": 16.98, "1": 16.98, "0": 11.99};
 function upd(){var s=[].slice.call(document.querySelectorAll('.item[data-b] input:checked')).map(function(i){return i.value}).sort().join('')||'0';document.querySelectorAll('.item[data-b]').forEach(function(l){l.classList.toggle('on',l.querySelector('input').checked)});document.getElementById('pay').href=L[s];document.getElementById('tot').textContent=PR[s].toFixed(2).replace('.',',')+' USD';document.getElementById('pay').dataset.v=PR[s];}
 document.querySelectorAll('.item[data-b] input').forEach(function(i){i.addEventListener('change',upd)});upd();

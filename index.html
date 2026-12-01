@@ -1,1 +1,118 @@
-<!DOCTYPE html><meta name="robots" content="noindex"><title>Ebooks Premium</title>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ebooks Premium | Cursos de reparación e instalación</title>
+<meta name="description" content="Cursos de reparación e instalación por niveles: equipos de sonido, impresoras DTF e impresoras 3D. Pago único, acceso inmediato, acceso de por vida y garantía de 7 días.">
+<meta name="theme-color" content="#07090c">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#07090c;color:#e9eef5;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+/* barra superior */
+.top{position:sticky;top:0;z-index:40;background:rgba(7,9,12,.78);backdrop-filter:blur(12px);border-bottom:1px solid #161c24}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-weight:900;letter-spacing:.02em;font-size:19px;text-decoration:none}.logo span{background:linear-gradient(90deg,#7cf3ff,#00b4ff,#ff2fa8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top nav a{text-decoration:none;font-weight:700;font-size:14px;color:#b9c4d2;margin-left:18px}.top nav a:hover{color:#fff}
+@media(max-width:560px){.top nav a.h{display:none}}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:84px 0 70px;border-bottom:1px solid #161c24}
+.hero:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg at 50% 50%,#00b4ff33,#ff2fa833,#ff7a0033,#00b4ff33);filter:blur(80px);animation:spin 18s linear infinite;opacity:.9}
+.hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 2px,transparent 2px 9px),linear-gradient(180deg,transparent 60%,#07090c)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bar{position:absolute;left:-40%;top:0;height:3px;width:40%;z-index:2;background:linear-gradient(90deg,transparent,#7cf3ff,#00b4ff,transparent);animation:sweep 3.4s linear infinite;box-shadow:0 0 18px #00b4ff}@keyframes sweep{to{left:110%}}
+.hero .w{position:relative;z-index:1;display:grid;gap:22px}
+.kick{display:inline-flex;gap:8px;flex-wrap:wrap}.kick span{font-size:12px;font-weight:800;letter-spacing:.06em;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}.kick .g{background:linear-gradient(180deg,#f7d774,#c9952b);color:#241600;border:0}
+h1{font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.02em;font-size:clamp(38px,8vw,86px)}
+h1 em{font-style:normal;display:block;background:linear-gradient(180deg,#fff,#7cf3ff 45%,#00b4ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 22px #00b4ff66)}
+.lead{font-size:clamp(17px,2.4vw,21px);color:#c7d1dd;max-width:760px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:17px;padding:16px 24px;border-radius:14px;color:#05121c;background:linear-gradient(180deg,#7cf3ff,#00b4ff);box-shadow:0 10px 30px #00b4ff44;transition:transform .15s}.btn:hover{transform:translateY(-2px)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:720px;margin-top:8px}
+.stats div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px}.stats b{display:block;font-size:clamp(22px,4vw,32px);font-weight:900;color:#fff}.stats small{color:#9fb0c3;font-weight:700;font-size:12.5px}
+/* catálogo */
+section{padding:64px 0;border-bottom:1px solid #161c24}
+h2{font-size:clamp(28px,5vw,44px);font-weight:900;line-height:1.05;letter-spacing:-.01em}h2 em{font-style:normal;color:#7cf3ff}
+.sh{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{flex:1 1 240px;min-width:220px;display:flex;align-items:center;gap:8px;background:#0f141b;border:1px solid #263040;border-radius:12px;padding:0 14px}.search input{flex:1;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:15px;padding:12px 0}
+.chip{font:inherit;font-weight:800;font-size:13.5px;color:#c7d1dd;background:#0f141b;border:1px solid #263040;border-radius:999px;padding:10px 14px;cursor:pointer;transition:.15s}.chip.on,.chip:hover{color:#05121c;background:#7cf3ff;border-color:#7cf3ff}
+.grid{display:grid;gap:18px;grid-template-columns:1fr}@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}@media(min-width:1040px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{position:relative;display:flex;flex-direction:column;text-decoration:none;background:linear-gradient(180deg,#121821,#0b0f15);border:1px solid #222b37;border-radius:22px;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;transform-style:preserve-3d}
+.card:hover{transform:translateY(-6px);border-color:var(--a);box-shadow:0 22px 50px -10px color-mix(in srgb,var(--a) 45%,transparent)}
+.ph{position:relative;aspect-ratio:3/2;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}.card:hover .ph img{transform:scale(1.07)}
+.ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#0b0f15)}
+.em{position:absolute;left:14px;top:14px;z-index:1;font-size:22px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:rgba(7,9,12,.7);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.15)}
+.b{position:absolute;right:14px;top:14px;z-index:1;font-size:12px;font-weight:900;padding:7px 10px;border-radius:999px;color:#05121c;background:linear-gradient(180deg,var(--b),var(--a))}
+.bd{padding:4px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--b)}
+.card h3{font-size:21px;font-weight:900;line-height:1.15;color:#fff}.card p{color:#b9c4d2;font-size:15px}
+.card ul{list-style:none;color:#c7d1dd;font-size:14px;display:grid;gap:3px}
+.ft{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px dashed #263040}
+.pr b{display:block;font-size:24px;font-weight:900;color:#fff}.pr small{color:#9fb0c3;font-weight:700}
+.go{font-weight:900;font-size:15px;color:#05121c;background:linear-gradient(180deg,var(--b),var(--a));padding:12px 16px;border-radius:12px;white-space:nowrap}.go i{font-style:normal;display:inline-block;transition:transform .2s}.card:hover .go i{transform:translateX(4px)}
+.empty{display:none;color:#9fb0c3;padding:30px 0;text-align:center;font-weight:700}
+/* beneficios y pasos */
+.feat{display:grid;gap:14px;grid-template-columns:1fr 1fr}@media(min-width:900px){.feat{grid-template-columns:repeat(4,1fr)}}
+.feat div,.step{background:linear-gradient(180deg,#121821,#0c1016);border:1px solid #222b37;border-radius:18px;padding:20px}
+.feat b{display:block;font-size:26px;margin-bottom:6px}.feat h3,.step h3{font-size:17px;font-weight:900;color:#fff;margin-bottom:4px}.feat p,.step p{color:#b9c4d2;font-size:14.5px}
+.steps{display:grid;gap:14px;margin-top:22px}@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step span{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:12px;font-weight:900;font-size:20px;color:#05121c;background:linear-gradient(180deg,#7cf3ff,#00b4ff);margin-bottom:10px}
+.guar{display:flex;gap:18px;align-items:center;margin-top:22px;background:linear-gradient(180deg,#121821,#0c1016);border:1px solid #3a3220;border-radius:18px;padding:20px}
+.shield{flex:0 0 84px;height:96px;background:linear-gradient(180deg,#f7d774,#b8811f);clip-path:polygon(50% 0,100% 15%,100% 55%,50% 100%,0 55%,0 15%);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:12px;line-height:1.1;color:#241600}
+.guar h3{font-size:19px;font-weight:900;color:#fff}.guar p{color:#c7d1dd}
+details{background:#0f141b;border:1px solid #222b37;border-radius:14px;padding:15px 18px;margin-bottom:10px}summary{font-weight:800;cursor:pointer}details p{color:#b9c4d2;font-size:15px;margin-top:10px}
+footer{padding:34px 0 40px;color:#8494a7;font-size:13.5px;text-align:center}
+.pol{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-bottom:12px}.pol a{color:#9fb0c3;text-decoration:none;font-weight:600}.pol a:hover{color:#fff;text-decoration:underline}
+/* animación al hacer scroll */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+.card.rv.in:hover{transform:translateY(-6px)}
+@media(prefers-reduced-motion:reduce){.hero:before,.bar{animation:none}.rv{opacity:1;transform:none;transition:none}}
+</style></head><body>
+<div class="top"><div class="w"><a class="logo" href="#">EBOOKS <span>PREMIUM</span></a><nav><a class="h" href="#cursos">Cursos</a><a class="h" href="#como">Cómo funciona</a><a href="#faq">Preguntas</a></nav></div></div>
+<header class="hero"><div class="bar"></div><div class="w">
+<div class="kick"><span class="g">🛡️ GARANTÍA DE 7 DÍAS</span><span>⚡ ACCESO INMEDIATO</span><span>💳 PAGO ÚNICO</span></div>
+<h1>Aprende un oficio técnico <em>y empieza a cobrar</em></h1>
+<p class="lead">Cursos de reparación e instalación paso a paso, por niveles: de Principiante a Maestro. Diagnostica fallas reales, ahorra en técnicos y ofrece tu propio servicio.</p>
+<div class="cta"><a class="btn" href="#cursos">Ver los cursos ↓</a></div>
+<div class="stats"><div><b data-n="860">+860</b><small>alumnos con acceso</small></div><div><b>4</b><small>niveles por curso</small></div><div><b>7 días</b><small>de garantía</small></div></div>
+</div></header>
+<section id="cursos"><div class="w">
+<div class="sh"><h2>Elige tu <em>curso</em></h2><div class="tools"><label class="search">🔎<input id="q" type="search" placeholder="Buscar curso…" aria-label="Buscar curso"></label><button class="chip on" data-f="Todos">Todos</button><button class="chip" data-f="Electrónica y audio">Electrónica y audio</button><button class="chip" data-f="Impresión y estampado">Impresión y estampado</button></div></div>
+<div class="grid" id="grid"><a class="card rv" href="sonido/?origen=tienda" data-cat="Electrónica y audio" data-q="curso de reparación de equipos de sonido amplificadores, parlantes, mezcladoras y fuentes de audio. electrónica y audio" style="--a:#00b4ff;--b:#7cf3ff">
+<div class="ph"><img src="sonido/img/esc1.jpg" alt="Técnico reparando la placa de un amplificador de audio con multímetro" loading="lazy" width="1344" height="896"><span class="em">🔊</span><span class="b">👥 +680 alumnos</span></div>
+<div class="bd"><span class="cat">Electrónica y audio</span><h3>Curso de Reparación de Equipos de Sonido</h3><p>Amplificadores, parlantes, mezcladoras y fuentes de audio.</p>
+<ul><li>✅ 4 niveles: Principiante a Maestro</li><li>✅ 2 guías complementarias + 2 bonos</li></ul>
+<div class="ft"><div class="pr"><b>11,99 USD</b><small>pago único</small></div><span class="go">Ver curso <i>→</i></span></div></div></a><a class="card rv" href="dtf/?origen=tienda" data-cat="Impresión y estampado" data-q="curso de reparación de impresoras dtf cabezal, tinta blanca, film, curado y software rip. impresión y estampado" style="--a:#ff2fa8;--b:#3df2ff">
+<div class="ph"><img src="dtf/img/esc1.jpg" alt="Técnico limpiando el cabezal de una impresora DTF" loading="lazy" width="1344" height="896"><span class="em">👕</span><span class="b">👥 +120 alumnos</span></div>
+<div class="bd"><span class="cat">Impresión y estampado</span><h3>Curso de Reparación de Impresoras DTF</h3><p>Cabezal, tinta blanca, film, curado y software RIP.</p>
+<ul><li>✅ 4 niveles: Principiante a Maestro</li><li>✅ 2 guías complementarias + 2 bonos</li></ul>
+<div class="ft"><div class="pr"><b>11,99 USD</b><small>pago único</small></div><span class="go">Ver curso <i>→</i></span></div></div></a><a class="card rv" href="3d/?origen=tienda" data-cat="Impresión y estampado" data-q="curso de impresión 3d calibración, mantenimiento y reparación de impresoras 3d. impresión y estampado" style="--a:#ff7a00;--b:#ffc46b">
+<div class="ph"><img src="3d/img/esc1.jpg" alt="Técnica calibrando la boquilla del extrusor de una impresora 3D" loading="lazy" width="1344" height="896"><span class="em">🖨️</span><span class="b">👥 +60 alumnos</span></div>
+<div class="bd"><span class="cat">Impresión y estampado</span><h3>Curso de Impresión 3D</h3><p>Calibración, mantenimiento y reparación de impresoras 3D.</p>
+<ul><li>✅ 4 niveles: Principiante a Maestro</li><li>✅ 2 guías complementarias + 2 bonos</li></ul>
+<div class="ft"><div class="pr"><b>11,99 USD</b><small>pago único</small></div><span class="go">Ver curso <i>→</i></span></div></div></a></div><p class="empty" id="empty">No encontramos un curso con esa búsqueda.</p>
+</div></section>
+<section id="beneficios"><div class="w"><h2 class="rv">Todo lo que <em>incluye</em> cada curso</h2>
+<div class="feat" style="margin-top:22px"><div class="rv"><b>🎓</b><h3>4 niveles</h3><p>Principiante, Profesional, Experto y Maestro.</p></div><div class="rv"><b>📘</b><h3>2 guías + 2 bonos</h3><p>Material de apoyo para aplicar lo que aprendes.</p></div><div class="rv"><b>♾️</b><h3>De por vida</h3><p>Lo descargas y lo guardas en tu celular, USB o nube.</p></div><div class="rv"><b>🔒</b><h3>Pago seguro</h3><p>Pagas con Whop, en tu moneda local.</p></div></div>
+</div></section>
+<section id="como"><div class="w"><h2 class="rv">Cómo <em>funciona</em></h2>
+<div class="steps"><div class="step rv"><span>1</span><h3>Elige tu curso</h3><p>Abre el curso que te interesa y revisa todo lo que incluye.</p></div><div class="step rv"><span>2</span><h3>Paga una sola vez</h3><p>Pago único y seguro con Whop. Sin mensualidades.</p></div><div class="step rv"><span>3</span><h3>Accede al instante</h3><p>Te llega un correo de Whop con tu acceso para descargar todo.</p></div></div>
+<div class="guar rv"><div class="shield">GARANTÍA<br>7 DÍAS</div><div><h3>Garantía de 7 días, sin letra pequeña</h3><p>Si el curso no es para ti, pides tu reembolso dentro de los 7 días y te devolvemos el 100% de tu dinero.</p></div></div>
+</div></section>
+<section id="faq"><div class="w" style="max-width:820px"><h2 class="rv" style="margin-bottom:18px">Preguntas <em>frecuentes</em></h2>
+<details><summary>¿Cómo recibo el curso?</summary><p>Después del pago te llega un correo de Whop con tu acceso. Entras con ese correo, descargas todo y lo guardas en tu celular, computador, USB o nube.</p></details>
+<details><summary>¿Necesito experiencia?</summary><p>No. El nivel Principiante empieza desde cero y cada nivel te lleva al siguiente.</p></details>
+<details><summary>¿Es un pago mensual?</summary><p>No. Es un pago único y el acceso es de por vida.</p></details>
+<details><summary>¿Y si no me sirve?</summary><p>Tienes 7 días de garantía: escríbenos y te devolvemos el 100% de tu dinero desde Whop.</p></details>
+<details><summary>¿Cómo los contacto?</summary><p>Escríbenos a <a href="mailto:ebookspremium0000@gmail.com">ebookspremium0000@gmail.com</a>.</p></details>
+</div></section>
+<footer><div class="w"><nav class="pol"><a href="politicas/privacidad.html">Política de privacidad</a><a href="politicas/terminos.html">Términos y condiciones</a><a href="politicas/reembolsos.html">Política de reembolsos</a><a href="politicas/contacto.html">Contacto</a></nav>© 2026 Ebooks Premium · Todos los derechos reservados</div></footer>
+<script>
+(function(){
+var q=document.getElementById('q'),chips=[].slice.call(document.querySelectorAll('.chip')),cards=[].slice.call(document.querySelectorAll('#grid .card')),f='Todos';
+function apply(){var t=(q.value||'').toLowerCase().trim(),n=0;cards.forEach(function(c){var ok=(f==='Todos'||c.dataset.cat===f)&&(!t||c.dataset.q.indexOf(t)>=0);c.style.display=ok?'':'none';if(ok)n++});document.getElementById('empty').style.display=n?'none':'block'}
+q.addEventListener('input',apply);chips.forEach(function(b){b.addEventListener('click',function(){chips.forEach(function(x){x.classList.remove('on')});b.classList.add('on');f=b.dataset.f;apply()})});
+var els=[].slice.call(document.querySelectorAll('.rv'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(el){io.observe(el)})}else{els.forEach(function(el){el.classList.add('in')})}
+if(window.matchMedia&&matchMedia('(hover:hover)').matches){cards.forEach(function(c){c.addEventListener('mousemove',function(ev){var r=c.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;c.style.transform='translateY(-6px) rotateX('+(-y*4)+'deg) rotateY('+(x*4)+'deg)'});c.addEventListener('mouseleave',function(){c.style.transform=''})})}
+})();
+</script></body></html>
