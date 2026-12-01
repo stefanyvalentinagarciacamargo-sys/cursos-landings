@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Curso de Reparación de Equipos de Sonido | Ebooks Premium</title><meta name="description" content="Aprende a diagnosticar y reparar amplificadores, parlantes, mezcladoras y equipos de audio paso a paso, desde cero hasta nivel maestro."><meta name="robots" content="noindex"><style>
+:root{--a:#00b4ff;--b:#7cf3ff;--bg:#061322}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#07090c;color:#e9eef5;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 80% 0%,color-mix(in srgb,var(--a) 35%,transparent) 0,transparent 55%),linear-gradient(160deg,#1b2129 0%,#0b0e12 45%,var(--bg) 100%);border-bottom:1px solid #222a35}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px);pointer-events:none}
+.bar{position:absolute;left:-40%;top:0;height:4px;width:40%;background:linear-gradient(90deg,transparent,var(--b),var(--a),transparent);animation:sweep 3.2s linear infinite;box-shadow:0 0 18px var(--a)}
+@keyframes sweep{to{left:110%}}
+.hero .wrap{position:relative;padding:44px 18px 40px;display:grid;gap:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12px;font-weight:800;letter-spacing:.06em;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.chip.g{background:linear-gradient(180deg,#f7d774,#c9952b);color:#241600;border:0}
+h1{font-weight:900;line-height:.98;letter-spacing:-.02em;font-size:clamp(34px,8.2vw,74px);text-transform:uppercase}
+h1 .c{display:block;background:linear-gradient(180deg,#fff 0%,var(--b) 45%,var(--a) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px color-mix(in srgb,var(--a) 55%,transparent))}
+.hook{font-size:clamp(18px,3.6vw,24px);font-weight:800;color:#fff}
+.sub{color:#b9c4d2;font-size:17px;max-width:720px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:900;font-size:18px;letter-spacing:.02em;padding:18px 26px;border-radius:14px;color:#05121c;background:linear-gradient(180deg,var(--b),var(--a));box-shadow:0 10px 30px color-mix(in srgb,var(--a) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.6);border:0;cursor:pointer;width:100%;max-width:520px;text-transform:uppercase}
+.btn:active{transform:translateY(1px)}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price b{font-size:44px;font-weight:900;color:#fff}
+.price span{color:#b9c4d2;font-weight:700}
+.ticker{position:sticky;top:0;z-index:50;background:#0d1117;border-bottom:1px solid #222a35;overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;padding:10px 0;animation:tk 38s linear infinite;font-size:13px;font-weight:700;color:#dfe7f1}
+.ticker div span{margin:0 22px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+section{padding:54px 0;border-bottom:1px solid #161c24}
+h2{font-size:clamp(26px,5vw,40px);font-weight:900;line-height:1.08;margin-bottom:18px;letter-spacing:-.01em}
+h2 em{font-style:normal;color:var(--b)}
+.grid{display:grid;gap:14px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.hero .wrap{padding:70px 18px 60px}}
+.card{background:linear-gradient(180deg,#121821,#0c1016);border:1px solid #222b37;border-radius:18px;padding:20px}
+.card h3{font-size:19px;font-weight:900;margin-bottom:6px;color:#fff}
+.card p{color:#b9c4d2;font-size:15.5px}
+.lvl{position:relative;padding-top:46px}
+.lvl .n{position:absolute;top:16px;left:20px;font-size:13px;font-weight:900;letter-spacing:.12em;color:var(--b)}
+.tag{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.08em;color:#05121c;background:var(--b);padding:4px 9px;border-radius:7px;margin-bottom:10px}
+.pain li{list-style:none;padding:12px 0;border-bottom:1px dashed #263040;font-weight:700;font-size:17px}
+.guar{display:flex;gap:18px;align-items:center}
+.shield{flex:0 0 92px;height:104px;background:linear-gradient(180deg,#f7d774,#b8811f);clip-path:polygon(50% 0,100% 15%,100% 55%,50% 100%,0 55%,0 15%);display:flex;align-items:center;justify-content:center;text-align:center;color:#2a1800;font-weight:900;font-size:13px;line-height:1.05;padding:10px}
+.order{background:radial-gradient(90% 60% at 50% 0,color-mix(in srgb,var(--a) 22%,transparent),transparent 70%),#0a0d12}
+.item{display:flex;gap:14px;align-items:flex-start;background:#0f141b;border:2px solid #222b37;border-radius:16px;padding:16px;cursor:pointer;transition:.15s}
+.item.on{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 25%,transparent)}
+.item input{width:24px;height:24px;margin-top:4px;accent-color:var(--a);flex:0 0 auto}
+.bn{flex:0 0 58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:#05121c;background:linear-gradient(180deg,var(--b),var(--a))}
+.item h4{font-size:16.5px;font-weight:900;color:#fff;margin-bottom:4px}
+.item .q{font-weight:800;color:var(--b);margin-bottom:4px}
+.item ul{list-style:none;color:#c7d1dd;font-size:14.5px}
+.item .pr{margin-left:auto;font-weight:900;font-size:18px;white-space:nowrap;color:#fff}
+.main{border-color:#2f3a49;cursor:default}
+.total{display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:900;padding:18px 4px}
+.total b{font-size:30px;color:#fff}
+.secure{text-align:center;color:#9fb0c3;font-size:13.5px;margin-top:12px}
+details{background:#0f141b;border:1px solid #222b37;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+summary{font-weight:800;cursor:pointer}
+details p{color:#b9c4d2;font-size:14.5px;margin-top:10px}
+footer{padding:30px 0 90px;color:#8494a7;font-size:13px;text-align:center}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px;background:rgba(7,9,12,.92);backdrop-filter:blur(8px);border-top:1px solid #222a35;display:flex;justify-content:center}
+.sticky .btn{font-size:16px;padding:14px 18px}
+.strike{text-decoration:line-through;color:#8a97a8;font-weight:700}
+</style><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','PIXEL_ID');fbq('track','PageView');fbq('track','ViewContent',{value:11.99,currency:'USD',content_name:"Curso de Reparaci\u00f3n de Equipos de Sonido"});</script></head><body>
+<header class="hero"><div class="bar"></div><div class="wrap">
+<div class="chips"><span class="chip g">🛡️ GARANTÍA DE 7 DÍAS</span><span class="chip">👥 +680 ALUMNOS YA TIENEN ACCESO</span><span class="chip">💳 PAGO ÚNICO · ACCESO DE POR VIDA</span></div>
+<p class="hook">¿Tu equipo de sonido no da audio, distorsiona o se apaga solo?</p>
+<h1>CURSO DE REPARACIÓN DE<span class="c">EQUIPOS DE SONIDO</span></h1>
+<p class="sub">Aprende a diagnosticar y reparar amplificadores, parlantes, mezcladoras y equipos de audio paso a paso, desde cero hasta nivel maestro.</p>
+<div class="price"><b>11,99 USD</b><span>pago único · 4 niveles + 2 guías + 2 bonos</span></div>
+<a class="btn" href="#pedido">Quiero el curso</a>
+</div></header>
+<div class="ticker" aria-hidden="true"><div><span>+680 alumnos ya tienen acceso</span><span>🛡️ Garantía de 7 días: si no es para ti te devolvemos tu dinero, sin letra pequeña</span><span>⚡ Acceso inmediato</span><span>💳 Pago único</span><span>🔒 Pago 100% seguro</span><span>♾️ Acceso de por vida: se descarga y se guarda en celular, USB o nube</span><span>+680 alumnos ya tienen acceso</span><span>🛡️ Garantía de 7 días: si no es para ti te devolvemos tu dinero, sin letra pequeña</span><span>⚡ Acceso inmediato</span><span>💳 Pago único</span><span>🔒 Pago 100% seguro</span><span>♾️ Acceso de por vida: se descarga y se guarda en celular, USB o nube</span></div></div>
+<section><div class="wrap"><h2>¿Te pasa <em>esto</em>?</h2><ul class="pain"><li>❌ Pagas reparaciones caras y el equipo vuelve a fallar</li><li>❌ No sabes por dónde empezar a medir una placa</li><li>❌ Quieres ganar dinero reparando equipos de audio</li></ul><p class="sub" style="margin-top:18px">Con este curso aprendes con un método claro, nivel por nivel, para diagnosticar y resolver la falla tú mismo y convertirlo en ingresos.</p></div></section>
+<section><div class="wrap"><h2>Lo que vas a aprender en <em>4 niveles</em></h2><div class="grid g2 g4"><div class="card lvl"><span class="n">NIVEL 1</span><h3>Principiante</h3><p>Conoces los componentes, las herramientas, la seguridad y el uso del multímetro para tus primeras mediciones.</p></div><div class="card lvl"><span class="n">NIVEL 2</span><h3>Profesional</h3><p>Diagnosticas fuentes y etapas de potencia, reemplazas componentes y sueldas como técnico.</p></div><div class="card lvl"><span class="n">NIVEL 3</span><h3>Experto</h3><p>Reparas amplificadores, sistemas de protección y fallas de señal con método y mediciones precisas.</p></div><div class="card lvl"><span class="n">NIVEL 4</span><h3>Maestro</h3><p>Resuelves fallas complejas, calibras equipos y organizas tu propio servicio técnico de audio.</p></div></div></div></section>
+<section><div class="wrap"><h2>Incluye <em>2 guías complementarias</em></h2><div class="grid g2"><div class="card"><span class="tag">GUÍA 1</span><h3>Reparación de altavoces, crossovers y bobinas</h3><p>Para devolverle la vida a parlantes rotos o con sonido distorsionado.</p></div><div class="card"><span class="tag">GUÍA 2</span><h3>Cuánto cobrar por reparaciones de audio</h3><p>Para poner precios justos y rentables a cada trabajo.</p></div></div><h2 style="margin-top:34px">Y <em>2 bonos</em> de regalo</h2><div class="grid g2"><div class="card"><span class="tag">BONO 1</span><h3>Diagnóstico de etapas de potencia y amplificadores</h3><p>Para encontrar rápido la falla en la etapa que más se daña.</p></div><div class="card"><span class="tag">BONO 2</span><h3>Reparación de mezcladoras y consolas</h3><p>Para sumar consolas y mezcladoras a los equipos que reparas.</p></div></div><div style="margin-top:26px"><a class="btn" href="#pedido">Quiero el curso</a></div></div></section>
+<section><div class="wrap"><div class="card guar"><div class="shield">GARANTÍA<br>7 DÍAS</div><div><h3>Garantía de 7 días, sin letra pequeña</h3><p>Si el curso no es para ti, pides tu reembolso dentro de los 7 días y te devolvemos el 100% de tu dinero.</p></div></div>
+<div class="grid g3" style="margin-top:14px"><div class="card"><h3>⚡ Acceso inmediato</h3><p>Apenas pagas, recibes el acceso en tu correo.</p></div><div class="card"><h3>♾️ De por vida</h3><p>Lo descargas y lo guardas en tu celular, USB o nube.</p></div><div class="card"><h3>🔒 Pago 100% seguro</h3><p>Pagas en tu moneda local con el método de tu país.</p></div></div></div></section>
+<section class="order" id="pedido"><div class="wrap" style="max-width:760px"><h2>Arma tu <em>pedido</em></h2>
+<div class="grid">
+<div class="item main on"><input type="checkbox" checked disabled><div class="bn">🔊</div><div><h4>Curso de Reparación de Equipos de Sonido</h4><ul><li>✅ 4 niveles: Principiante, Profesional, Experto y Maestro</li><li>✅ 2 guías complementarias + 2 bonos</li><li>⚡ Acceso inmediato</li></ul></div><div class="pr">11,99</div></div>
+<p style="font-weight:900;margin:8px 0 0;color:var(--b)">🔥 Agrega a tu pedido (opcional):</p>
+<label class="item" data-b="1"><input type="checkbox" value="1"><div class="bn">1</div><div><h4>Bono exclusivo 1: Diagnóstico de equipos de sonido que no dan audio</h4><p class="q">¿El equipo enciende pero no suena nada?</p><ul><li>✅ Ruta de diagnóstico paso a paso</li><li>✅ Puntos de medición clave</li><li>✅ Fallas más comunes y su solución</li><li>⚡ Acceso inmediato</li></ul></div><div class="pr">+4,99</div></label><label class="item" data-b="2"><input type="checkbox" value="2"><div class="bn">2</div><div><h4>Bono exclusivo 2: Reparación de fallas de potencia y modo protección</h4><p class="q">¿El amplificador se va a protección o no arranca?</p><ul><li>✅ Revisión de fuente y transistores de salida</li><li>✅ Cómo salir del modo protección</li><li>✅ Pruebas seguras antes de encender</li><li>⚡ Acceso inmediato</li></ul></div><div class="pr">+4,99</div></label><label class="item" data-b="3"><input type="checkbox" value="3"><div class="bn">3</div><div><h4>Bono exclusivo 3: Diagnóstico de parlantes, crossover y distorsión</h4><p class="q">¿Suena rasposo, bajo o con distorsión?</p><ul><li>✅ Prueba de bobinas y conos</li><li>✅ Revisión de crossovers</li><li>✅ Eliminación de distorsión</li><li>⚡ Acceso inmediato</li></ul></div><div class="pr">+4,99</div></label>
+</div>
+<div class="total"><span>Total</span><b id="tot">11,99 USD</b></div>
+<a class="btn" id="pay" href="https://whop.com/checkout/plan_NMGOIf9qI73sX/" style="max-width:none">🔒 Ir al pago seguro</a>
+<p class="secure">Pago único en tu moneda local · Garantía de 7 días · Acceso inmediato</p>
+</div></section>
+<section><div class="wrap" style="max-width:760px"><h2>Preguntas <em>frecuentes</em></h2>
+<details><summary>¿Cómo recibo el curso?</summary><p>Después del pago te llega un correo de Whop con tu acceso. Ahí descargas todo y lo guardas en tu celular, computador, USB o nube.</p></details>
+<details><summary>¿Necesito experiencia?</summary><p>No. El nivel Principiante empieza desde cero y cada nivel te lleva al siguiente.</p></details>
+<details><summary>¿Es un pago mensual?</summary><p>No. Es un pago único y el acceso es de por vida.</p></details>
+<details><summary>¿Puedo pagar desde mi país?</summary><p>Sí. El precio está en dólares y se cobra en tu moneda local con los métodos de pago de tu país.</p></details>
+<details><summary>Política de reembolso</summary><p>Tienes 7 días desde tu compra para pedir el reembolso del 100% de tu dinero, sin preguntas. Escríbenos desde el soporte de Whop o respondiendo el correo de tu compra y lo procesamos desde Whop.</p></details>
+<details><summary>Términos y condiciones</summary><p>Al comprar recibes acceso personal y de por vida al curso y a los complementos que elegiste. El contenido es para uso personal y no puede revenderse ni compartirse públicamente. El pago es único: no hay cobros recurrentes. Ebooks Premium es responsable del contenido y Whop procesa el pago.</p></details>
+<details><summary>Política de privacidad</summary><p>Solo usamos tus datos (nombre y correo) para entregarte el acceso, enviarte información de tu compra y darte soporte. Los pagos se procesan de forma segura en Whop; nosotros no vemos ni guardamos los datos de tu tarjeta. Usamos el píxel de Meta para medir el rendimiento de nuestros anuncios.</p></details>
+</div></section>
+<footer><div class="wrap">© Ebooks Premium · Todos los derechos reservados</div></footer>
+<div class="sticky"><a class="btn" href="#pedido">Quiero el curso · 11,99 USD</a></div>
+<script>
+var L={"123": "https://whop.com/checkout/plan_4mr4oETV1KXVZ/", "23": "https://whop.com/checkout/plan_z4lOzSz8piFBN/", "13": "https://whop.com/checkout/plan_jLTcbIfEdETMT/", "12": "https://whop.com/checkout/plan_1Ut1Eb22IiyvY/", "3": "https://whop.com/checkout/plan_V4Pm5KdU0MTqW/", "2": "https://whop.com/checkout/plan_yWrDnq1UM6RQI/", "1": "https://whop.com/checkout/plan_wcGJUPB7ubdGu/", "0": "https://whop.com/checkout/plan_NMGOIf9qI73sX/"},PR={"123": 26.96, "23": 21.97, "13": 21.97, "12": 21.97, "3": 16.98, "2": 16.98, "1": 16.98, "0": 11.99};
+function upd(){var s=[].slice.call(document.querySelectorAll('.item[data-b] input:checked')).map(function(i){return i.value}).sort().join('')||'0';document.querySelectorAll('.item[data-b]').forEach(function(l){l.classList.toggle('on',l.querySelector('input').checked)});document.getElementById('pay').href=L[s];document.getElementById('tot').textContent=PR[s].toFixed(2).replace('.',',')+' USD';document.getElementById('pay').dataset.v=PR[s];}
+document.querySelectorAll('.item[data-b] input').forEach(function(i){i.addEventListener('change',upd)});upd();
+document.getElementById('pay').addEventListener('click',function(){try{fbq('track','InitiateCheckout',{value:parseFloat(this.dataset.v),currency:'USD',content_name:"Curso de Reparaci\u00f3n de Equipos de Sonido"})}catch(e){}});
+</script></body></html>
