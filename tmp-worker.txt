@@ -1,0 +1,139 @@
+// Ebooks Premium - Whop -> Meta Conversions API (Purchase)
+// Secretos (los pone Stefany en Cloudflare): META_CAPI_TOKEN, WHOP_WEBHOOK_SECRET
+// Variables: META_PIXEL_ID, TEST_EVENT_CODE (solo para pruebas). KV opcional: STORE
+const PLANS = {"plan_4mr4oETV1KXVZ": [26.96, "sonido", "main", "Curso de Reparación de Equipos de Sonido + Bono 1 + Bono 2 + Bono 3"], "plan_z4lOzSz8piFBN": [21.97, "sonido", "main", "Curso de Reparación de Equipos de Sonido + Bono 2 + Bono 3"], "plan_jLTcbIfEdETMT": [21.97, "sonido", "main", "Curso de Reparación de Equipos de Sonido + Bono 1 + Bono 3"], "plan_1Ut1Eb22IiyvY": [21.97, "sonido", "main", "Curso de Reparación de Equipos de Sonido + Bono 1 + Bono 2"], "plan_V4Pm5KdU0MTqW": [16.98, "sonido", "main", "Curso de Reparación de Equipos de Sonido + Bono 3"], "plan_yWrDnq1UM6RQI": [16.98, "sonido", "main", "Curso de Reparación de Equipos de Sonido + Bono 2"], "plan_wcGJUPB7ubdGu": [16.98, "sonido", "main", "Curso de Reparación de Equipos de Sonido + Bono 1"], "plan_NMGOIf9qI73sX": [11.99, "sonido", "main", "Curso de Reparación de Equipos de Sonido"], "plan_ISYiI920LLweH": [19.96, "sonido", "upsell", "Curso de Instalación de Sistemas de Sonido Ambiental + Bono 1 + Bono 2 + Bono 3"], "plan_zDg0HZw8A5Ka6": [15.97, "sonido", "upsell", "Curso de Instalación de Sistemas de Sonido Ambiental + Bono 2 + Bono 3"], "plan_ZKjEvkgNKesJS": [15.97, "sonido", "upsell", "Curso de Instalación de Sistemas de Sonido Ambiental + Bono 1 + Bono 3"], "plan_Gpp9LeiEindVw": [15.97, "sonido", "upsell", "Curso de Instalación de Sistemas de Sonido Ambiental + Bono 1 + Bono 2"], "plan_WvB21J9edw865": [11.98, "sonido", "upsell", "Curso de Instalación de Sistemas de Sonido Ambiental + Bono 3"], "plan_p934FDbrMn9IV": [11.98, "sonido", "upsell", "Curso de Instalación de Sistemas de Sonido Ambiental + Bono 2"], "plan_xi19wclkTxBcu": [11.98, "sonido", "upsell", "Curso de Instalación de Sistemas de Sonido Ambiental + Bono 1"], "plan_a3SgOYetymwQz": [7.99, "sonido", "upsell", "Curso de Instalación de Sistemas de Sonido Ambiental"], "plan_CfZGjxWsZ08B0": [26.96, "3d", "main", "Curso de Impresión 3D + Bono 1 + Bono 2 + Bono 3"], "plan_tXrzT8jgeqVYd": [21.97, "3d", "main", "Curso de Impresión 3D + Bono 2 + Bono 3"], "plan_TFKxLwAb43X8n": [21.97, "3d", "main", "Curso de Impresión 3D + Bono 1 + Bono 3"], "plan_tlr95bJFmtHw3": [21.97, "3d", "main", "Curso de Impresión 3D + Bono 1 + Bono 2"], "plan_63ubAWmoj6IID": [16.98, "3d", "main", "Curso de Impresión 3D + Bono 3"], "plan_MXDT857QydIYo": [16.98, "3d", "main", "Curso de Impresión 3D + Bono 2"], "plan_Sf8tQiB0nJ72Y": [16.98, "3d", "main", "Curso de Impresión 3D + Bono 1"], "plan_dR35cNhH08hop": [11.99, "3d", "main", "Curso de Impresión 3D"], "plan_Ev8ddkISEjVfl": [19.96, "3d", "upsell", "Curso de Reparación de Impresoras DTF - Especial + Bono 1 + Bono 2 + Bono 3"], "plan_gvl6A5RrfelNo": [15.97, "3d", "upsell", "Curso de Reparación de Impresoras DTF - Especial + Bono 2 + Bono 3"], "plan_3MBz7TI9Wrfa2": [15.97, "3d", "upsell", "Curso de Reparación de Impresoras DTF - Especial + Bono 1 + Bono 3"], "plan_Lk3dmsQWV86Yn": [15.97, "3d", "upsell", "Curso de Reparación de Impresoras DTF - Especial + Bono 1 + Bono 2"], "plan_KaqUNgLwvK5st": [11.98, "3d", "upsell", "Curso de Reparación de Impresoras DTF - Especial + Bono 3"], "plan_Lv4c0FYPS33L9": [11.98, "3d", "upsell", "Curso de Reparación de Impresoras DTF - Especial + Bono 2"], "plan_0F26r5jsUT7zu": [11.98, "3d", "upsell", "Curso de Reparación de Impresoras DTF - Especial + Bono 1"], "plan_5VUBbJaTj41Nu": [7.99, "3d", "upsell", "Curso de Reparación de Impresoras DTF - Especial"], "plan_HTTG86gX5L3V5": [26.96, "dtf", "main", "Curso de Reparación de Impresoras DTF + Bono 1 + Bono 2 + Bono 3"], "plan_L4btdmux1QJ2Q": [21.97, "dtf", "main", "Curso de Reparación de Impresoras DTF + Bono 2 + Bono 3"], "plan_eUfgDCfLRTWm0": [21.97, "dtf", "main", "Curso de Reparación de Impresoras DTF + Bono 1 + Bono 3"], "plan_ilE8ijSNciwSV": [21.97, "dtf", "main", "Curso de Reparación de Impresoras DTF + Bono 1 + Bono 2"], "plan_dZGffIJDaX8ya": [16.98, "dtf", "main", "Curso de Reparación de Impresoras DTF + Bono 3"], "plan_Lv4P1QvSD0clJ": [16.98, "dtf", "main", "Curso de Reparación de Impresoras DTF + Bono 2"], "plan_LmvRfntlJa0Vo": [16.98, "dtf", "main", "Curso de Reparación de Impresoras DTF + Bono 1"], "plan_TgeorAmpMhV3q": [11.99, "dtf", "main", "Curso de Reparación de Impresoras DTF"], "plan_i2u1AcZtcFVTC": [19.96, "dtf", "upsell", "Curso de Reparación de Máquinas de Coser + Bono 1 + Bono 2 + Bono 3"], "plan_h1mwsuZO5h6GL": [15.97, "dtf", "upsell", "Curso de Reparación de Máquinas de Coser + Bono 2 + Bono 3"], "plan_ag3oCOmGQvqtf": [15.97, "dtf", "upsell", "Curso de Reparación de Máquinas de Coser + Bono 1 + Bono 3"], "plan_ZP5CCUYR8MNMw": [15.97, "dtf", "upsell", "Curso de Reparación de Máquinas de Coser + Bono 1 + Bono 2"], "plan_2dYE0BTsOddZa": [11.98, "dtf", "upsell", "Curso de Reparación de Máquinas de Coser + Bono 3"], "plan_Se1fPH7amt6Gz": [11.98, "dtf", "upsell", "Curso de Reparación de Máquinas de Coser + Bono 2"], "plan_BqsiJckhT5Ja5": [11.98, "dtf", "upsell", "Curso de Reparación de Máquinas de Coser + Bono 1"], "plan_Dpyt4W2aRPD74": [7.99, "dtf", "upsell", "Curso de Reparación de Máquinas de Coser"]};
+const GRAPH = "https://graph.facebook.com/v26.0/";
+const SITE = "https://ebookspremium.github.io";
+const CORS = { "Access-Control-Allow-Origin": SITE, "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" };
+
+const enc = new TextEncoder();
+async function sha256(s) {
+  if (!s) return null;
+  const b = await crypto.subtle.digest("SHA-256", enc.encode(String(s).trim().toLowerCase()));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+function b64(buf) { let s = ""; for (const x of new Uint8Array(buf)) s += String.fromCharCode(x); return btoa(s); }
+function b64dec(s) { const bin = atob(s); return Uint8Array.from(bin, c => c.charCodeAt(0)); }
+async function hmac(keyBytes, msg) {
+  const k = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return b64(await crypto.subtle.sign("HMAC", k, enc.encode(msg)));
+}
+function safeEq(a, b) { if (a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; }
+
+// Standard Webhooks (Whop): firma = HMAC-SHA256("id.timestamp.body")
+async function verifyWhop(req, body, secret) {
+  const id = req.headers.get("webhook-id"), ts = req.headers.get("webhook-timestamp"), sig = req.headers.get("webhook-signature");
+  if (!id || !ts || !sig || !secret) return false;
+  if (Math.abs(Date.now() / 1000 - Number(ts)) > 300) return false;
+  const msg = `${id}.${ts}.${body}`;
+  const keys = [enc.encode(secret)];
+  const raw = secret.replace(/^(ws_|whsec_)/, "");
+  try { keys.push(b64dec(raw)); } catch (e) {}
+  const given = sig.split(" ").map(p => p.split(",")[1]).filter(Boolean);
+  for (const k of keys) { const exp = await hmac(k, msg); if (given.some(g => safeEq(g, exp))) return true; }
+  return false;
+}
+
+function money(x) { if (x == null) return null; if (typeof x === "number") return x; if (typeof x === "string") return parseFloat(x); if (typeof x === "object") return money(x.amount ?? x.value); return null; }
+
+function fixTime(t) { const now = Math.floor(Date.now() / 1000); return (!t || isNaN(t) || now - t > 6 * 86400 || t > now + 60) ? now : t; }
+
+function readPayment(d) {
+  const plan = d.plan?.id || d.variant_id || d.plan_id || d.variant?.id || null;
+  const email = d.customer_email || d.user?.email || d.email || d.member?.email || d.billing_address?.email || null;
+  const name = d.user?.name || d.billing_address?.name || d.member?.name || "";
+  const country = d.billing_address?.country || d.billing_address?.country_code || null;
+  const userId = d.user?.id || d.user_id || d.member_id || null;
+  const paidAt = d.paid_at ? Math.floor((typeof d.paid_at === "number" ? d.paid_at * (d.paid_at < 2e10 ? 1000 : 1) : Date.parse(d.paid_at)) / 1000) : Math.floor(Date.now() / 1000);
+  let info = PLANS[plan] || null, value = info ? info[0] : null;
+  if (value == null) { value = money(d.usd_total) ?? ((d.currency || "").toLowerCase() === "usd" ? money(d.total ?? d.final_amount ?? d.subtotal) : null); }
+  return { id: d.id, plan, email, name, country, userId, paidAt, value, slug: info ? info[1] : null, kind: info ? info[2] : "desconocido", pname: info ? info[3] : (d.product?.title || "Producto Whop") };
+}
+
+async function buildEvent(p, b) {
+  const [fn, ...rest] = (p.name || "").trim().split(/\s+/);
+  const ud = {};
+  const em = await sha256(p.email); if (em) ud.em = [em];
+  const ext = await sha256(p.userId || p.email); if (ext) ud.external_id = [ext];
+  const ct = await sha256(p.country); if (ct) ud.country = [ct];
+  const f = await sha256(fn); if (f) ud.fn = [f];
+  const l = await sha256(rest.join(" ")); if (l) ud.ln = [l];
+  if (b?.fbp) ud.fbp = b.fbp;
+  if (b?.fbc) ud.fbc = b.fbc;
+  if (b?.ua) ud.client_user_agent = b.ua;
+  if (b?.ip) ud.client_ip_address = b.ip;
+  return {
+    event_name: "Purchase", event_time: fixTime(p.paidAt), event_id: p.id, action_source: "website",
+    event_source_url: b?.url || (p.slug ? `${SITE}/${p.slug}/gracias.html` : SITE + "/"),
+    user_data: ud,
+    custom_data: { currency: "USD", value: Number(p.value), content_name: p.pname, content_ids: p.plan ? [p.plan] : [], content_type: "product", order_id: p.id }
+  };
+}
+
+async function sendMeta(env, ev) {
+  const body = { data: [ev] };
+  if (env.TEST_EVENT_CODE) body.test_event_code = env.TEST_EVENT_CODE;
+  const r = await fetch(`${GRAPH}${env.META_PIXEL_ID}/events?access_token=${encodeURIComponent(env.META_CAPI_TOKEN)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const t = await r.text();
+  return { status: r.status, body: t.slice(0, 500) };
+}
+
+// Si Meta rechaza un evento web sin navegador (sin user agent), se reintenta como "other"
+async function sendSafe(env, ev) {
+  let res = await sendMeta(env, ev);
+  if (res.status >= 400 && !ev.user_data.client_user_agent) { ev.action_source = "other"; delete ev.event_source_url; const r2 = await sendMeta(env, ev); r2.primero = res.body; res = r2; }
+  return res;
+}
+
+async function kvGet(env, k) { if (!env.STORE) return null; const v = await env.STORE.get(k); return v ? JSON.parse(v) : null; }
+async function kvPut(env, k, v) { if (env.STORE) await env.STORE.put(k, JSON.stringify(v), { expirationTtl: 604800 }); }
+
+async function trySend(env, pid, force) {
+  const prev = await kvGet(env, "s:" + pid);
+  if (prev && prev.status === 200) return "ya-enviado";
+  const p = await kvGet(env, "w:" + pid); if (!p) return "sin-pago";
+  const b = await kvGet(env, "b:" + pid);
+  if (!b && !force) return "esperando-navegador";
+  const ev = await buildEvent(p, b);
+  const res = await sendSafe(env, ev);
+  await kvPut(env, "s:" + pid, { at: Date.now(), status: res.status, meta: res.body, conNavegador: !!b, valor: p.value, tipo: p.kind });
+  return res;
+}
+
+export default {
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url);
+    if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
+
+    // Beacon desde la página de gracias: datos del navegador para mejorar la coincidencia
+    if (url.pathname === "/b" && req.method === "POST") {
+      let j = {}; try { j = JSON.parse(await req.text()); } catch (e) {}
+      const pid = String(j.pid || "");
+      if (!/^pay_[A-Za-z0-9]{4,60}$/.test(pid)) return new Response("bad", { status: 400, headers: CORS });
+      await kvPut(env, "b:" + pid, { fbp: j.fbp || null, fbc: j.fbc || null, url: String(j.url || "").slice(0, 500), ua: req.headers.get("user-agent") || null, ip: req.headers.get("cf-connecting-ip") || null });
+      ctx.waitUntil(trySend(env, pid, false));
+      return new Response(null, { status: 204, headers: CORS });
+    }
+
+    // Webhook de Whop: pago aprobado
+    if (url.pathname === "/whop" && req.method === "POST") {
+      const body = await req.text();
+      if (!(await verifyWhop(req, body, env.WHOP_WEBHOOK_SECRET))) return new Response("firma invalida", { status: 401 });
+      let e; try { e = JSON.parse(body); } catch (x) { return new Response("json", { status: 400 }); }
+      if (e.type !== "payment.succeeded" || !e.data?.id) return new Response("ignorado", { status: 200 });
+      const p = readPayment(e.data);
+      if (p.value == null || !(p.value > 0)) { await kvPut(env, "s:" + p.id, { error: "valor desconocido", plan: p.plan }); return new Response("sin valor", { status: 200 }); }
+      if (!env.STORE) { const res = await sendSafe(env, await buildEvent(p, null)); return new Response(JSON.stringify(res), { status: 200 }); }
+      await kvPut(env, "w:" + p.id, p);
+      ctx.waitUntil((async () => { const r = await trySend(env, p.id, false); if (r === "esperando-navegador") { await new Promise(s => setTimeout(s, 20000)); await trySend(env, p.id, true); } })());
+      return new Response("ok", { status: 200 });
+    }
+
+    // Estado de un pago (sin datos personales) para verificar
+    if (url.pathname.startsWith("/estado/")) {
+      const pid = url.pathname.split("/")[2];
+      return new Response(JSON.stringify(await kvGet(env, "s:" + pid)), { headers: { "Content-Type": "application/json" } });
+    }
+    return new Response("Ebooks Premium tracking OK", { status: 200 });
+  }
+};
